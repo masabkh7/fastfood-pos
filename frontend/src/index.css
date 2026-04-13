@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  background: #000000;
+  color: #FFFFFF;
+  min-height: 100vh;
+}
+
+/* ── Black & Red theme ─────────────────────────────── */
+.bg-light-bg { background: #000000 !important; }
+
+/* ── Card style ────────────────────────────────────── */
+.kfc-card {
+  @apply bg-[#0A0A0A] border border-[#1E0000] rounded-xl overflow-hidden;
+  transition: all 0.2s ease;
+}
+.kfc-card:hover {
+  @apply border-[#E4002B] shadow-card-hover;
+  transform: translateY(-2px);
+}
+
+/* ── Primary Button ────────────────────────────────── */
+.btn-primary {
+  @apply bg-[#E4002B] hover:bg-[#FF1133] text-white font-black py-3 px-6 rounded-xl
+         transition-all shadow-btn active:scale-95;
+}
+.btn-dark {
+  @apply bg-[#0A0A0A] hover:bg-[#111111] text-white border border-[#1E0000]
+         font-bold py-3 px-6 rounded-xl transition-all;
+}
+
+/* ── Category Pills ────────────────────────────────── */
+.cat-pill {
+  @apply px-5 py-2.5 rounded-full font-bold text-sm whitespace-nowrap transition-all
+         border border-[#1E0000] text-[#660000];
+}
+.cat-pill.active {
+  @apply bg-[#E4002B] text-white border-[#E4002B] shadow-glow;
+}
+
+/* ── Menu item image hover ─────────────────────────── */
+.menu-img { transition: transform 0.3s ease; }
+.menu-img:hover { transform: scale(1.05); }
+
+/* ── POS grid ──────────────────────────────────────── */
+.pos-item {
+  @apply bg-[#0A0A0A] border border-[#1E0000] rounded-xl overflow-hidden cursor-pointer;
+  transition: all 0.15s ease;
+}
+.pos-item:active { transform: scale(0.97); }
+.pos-item:hover { border-color: #E4002B; }
+
+/* ── POS cart ──────────────────────────────────────── */
+.pos-cart { @apply bg-[#050505] border-l border-[#1E0000]; }
+
+/* ── Navbar ────────────────────────────────────────── */
+.navbar { @apply bg-[#000000] border-b border-[#1E0000]; }
+
+/* ── Status badges ────────────────────────────────── */
+.badge { @apply text-xs font-bold px-3 py-1 rounded-full; }
+.badge-pending    { @apply bg-[#2A0500] text-[#FF6644]; }
+.badge-preparing  { @apply bg-[#001A2A] text-[#4499FF]; }
+.badge-ready     { @apply bg-[#002A10] text-[#44FF99]; }
+.badge-completed  { @apply bg-[#0A0A0A] text-[#660000] border border-[#1E0000]; }
+.badge-cancelled  { @apply bg-[#2A0000] text-[#FF4444]; }
+
+/* ── Glow effect ───────────────────────────────────── */
+.glow-red { box-shadow: 0 0 20px rgba(228,0,43,0.35); }
+
+/* ── Kitchen display ───────────────────────────────── */
+.kitchen-card {
+  @apply bg-[#0A0A0A] border border-[#1E0000] rounded-2xl overflow-hidden;
+}
+.kitchen-card.pending   { border-color: #E4002B; box-shadow: 0 0 16px rgba(228,0,43,0.25); }
+.kitchen-card.preparing { border-color: #3388FF; box-shadow: 0 0 16px rgba(51,136,255,0.20); }
+.kitchen-card.ready     { border-color: #00CC66; box-shadow: 0 0 16px rgba(0,204,102,0.20); }
+
+/* ── Form inputs ───────────────────────────────────── */
+.kfc-input {
+  @apply bg-[#0A0A0A] border border-[#1E0000] text-white rounded-xl px-4 py-2
+         focus:outline-none focus:border-[#E4002B] transition-all;
+}
+
+/* ── Print ─────────────────────────────────────────── */
+@media print {
+  body * { visibility: hidden; }
+  #receipt, #receipt * { visibility: visible; }
+  #receipt { position: absolute; left: 0; top: 0; width: 80mm; }
+  .no-print { display: none !important; }
+}
+
+/* ── Scrollbar ─────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #000000; }
+::-webkit-scrollbar-thumb { background: #E4002B; border-radius: 3px; }
+
+/* ── Hero ──────────────────────────────────────────── */
+.hero-gradient {
+  background: linear-gradient(135deg, #000000 0%, #1A0000 50%, #000000 100%);
+}
